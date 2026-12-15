@@ -53,7 +53,7 @@ bool prefer_rows(Rcpp::RObject parsed) {
 //[[Rcpp::export(rng=false)]]
 bool sparse(Rcpp::RObject parsed) {
     RatXPtr ptr(parsed);
-    return ptr->sparse();
+    return ptr->is_sparse();
 }
 
 //' @export
@@ -116,9 +116,17 @@ auto create_extractor(const RatXPtr& ptr, bool row, const Rcpp::IntegerVector& i
     opt.sparse_extract_index = needs_index;
 
     if constexpr(oracle_) {
-        return tatami::new_extractor<sparse_, oracle_>(ptr.get(), row, create_oracle(idx), opt);
+        if constexpr(sparse_) {
+            return ptr->sparse(row, create_oracle(idx), opt);
+        } else {
+            return ptr->dense(row, create_oracle(idx), opt);
+        }
     } else {
-        return tatami::new_extractor<sparse_, oracle_>(ptr.get(), row, false, opt);
+        if constexpr(sparse_) {
+            return ptr->sparse(row, opt);
+        } else {
+            return ptr->dense(row, opt);
+        }
     }
 }
 
@@ -166,9 +174,17 @@ auto create_extractor(const RatXPtr& ptr, bool row, const Rcpp::IntegerVector& i
     opt.sparse_extract_index = needs_index;
 
     if constexpr(oracle_) {
-        return tatami::new_extractor<sparse_, oracle_>(ptr.get(), row, create_oracle(idx), first - 1, len, opt);
+        if constexpr(sparse_) {
+            return ptr->sparse(row, create_oracle(idx), first - 1, len, opt);
+        } else {
+            return ptr->dense(row, create_oracle(idx), first - 1, len, opt);
+        }
     } else {
-        return tatami::new_extractor<sparse_, oracle_>(ptr.get(), row, false, first - 1, len, opt);
+        if constexpr(sparse_) {
+            return ptr->sparse(row, first - 1, len, opt);
+        } else {
+            return ptr->dense(row, first - 1, len, opt);
+        }
     }
 }
 
@@ -226,9 +242,17 @@ auto create_extractor(const RatXPtr& ptr, bool row, const Rcpp::IntegerVector& i
     }
 
     if constexpr(oracle_) {
-        return tatami::new_extractor<sparse_, oracle_>(ptr.get(), row, create_oracle(idx), std::move(subs), opt);
+        if constexpr(sparse_) {
+            return ptr->sparse(row, create_oracle(idx), std::move(subs), opt);
+        } else {
+            return ptr->dense(row, create_oracle(idx), std::move(subs), opt);
+        }
     } else {
-        return tatami::new_extractor<sparse_, oracle_>(ptr.get(), row, false, std::move(subs), opt);
+        if constexpr(sparse_) {
+            return ptr->sparse(row, std::move(subs), opt);
+        } else {
+            return ptr->dense(row, std::move(subs), opt);
+        }
     }
 }
 
@@ -446,9 +470,9 @@ Rcpp::NumericVector dense_sums(Rcpp::RObject parsed, bool row, [[maybe_unused]] 
     const int num_used = tatami_r::parallelize([&](int w, int start, int len) {
         auto ext = [&]() {
             if constexpr(oracle_) {
-                return tatami::new_extractor<false, oracle_>(ptr.get(), row, std::make_shared<tatami::ConsecutiveOracle<int> >(start, len));
+                return ptr->dense(row, std::make_shared<tatami::ConsecutiveOracle<int> >(start, len), tatami::Options());
             } else {
-                return tatami::new_extractor<false, oracle_>(ptr.get(), row, false);
+                return ptr->dense(row, tatami::Options());
             }
         }();
 
@@ -473,9 +497,9 @@ Rcpp::NumericVector dense_sums(Rcpp::RObject parsed, bool row, [[maybe_unused]] 
 #else
     auto ext = [&]() {
         if constexpr(oracle_) {
-            return tatami::new_extractor<false, oracle_>(ptr.get(), row, std::make_shared<tatami::ConsecutiveOracle<int> >(0, primary));
+            return ptr->dense(row, std::make_shared<tatami::ConsecutiveOracle<int> >(0, primary), tatami::Options());
         } else {
-            return tatami::new_extractor<false, oracle_>(ptr.get(), row, false);
+            return ptr->dense(row, tatami::Options());
         }
     }();
 
@@ -520,9 +544,9 @@ Rcpp::NumericVector sparse_sums(Rcpp::RObject parsed, bool row, [[maybe_unused]]
     tatami_r::parallelize([&](int w, int start, int len) {
         auto ext = [&]() {
             if constexpr(oracle_) {
-                return tatami::new_extractor<true, oracle_>(ptr.get(), row, std::make_shared<tatami::ConsecutiveOracle<int> >(start, len));
+                return ptr->sparse(row, std::make_shared<tatami::ConsecutiveOracle<int> >(start, len), tatami::Options());
             } else {
-                return tatami::new_extractor<true, oracle_>(ptr.get(), row, false);
+                return ptr->sparse(row, tatami::Options());
             }
         }();
 
@@ -547,9 +571,9 @@ Rcpp::NumericVector sparse_sums(Rcpp::RObject parsed, bool row, [[maybe_unused]]
 #else
     auto ext = [&]() {
         if constexpr(oracle_) {
-            return tatami::new_extractor<true, oracle_>(ptr.get(), row, std::make_shared<tatami::ConsecutiveOracle<int> >(0, primary));
+            return ptr->sparse(row, std::make_shared<tatami::ConsecutiveOracle<int> >(0, primary), tatami::Options());
         } else {
-            return tatami::new_extractor<true, oracle_>(ptr.get(), row, false);
+            return ptr->sparse(row, tatami::Options());
         }
     }();
 
