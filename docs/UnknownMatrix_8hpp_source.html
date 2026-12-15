@@ -407,7 +407,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    std::unique_ptr&lt;tatami::DenseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_dense_internal(</div>
 <div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
 <div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        <span class="keyword">const</span> Index_ non_target_length,</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> oracle,</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; oracle,</div>
 <div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        Args_&amp;&amp; ... args</div>
 <div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    )<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        std::unique_ptr&lt;tatami::DenseExtractor&lt;oracle_, Value_, Index_&gt; &gt; output;</div>
@@ -505,7 +505,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> oracle_&gt;</div>
 <div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>    std::unique_ptr&lt;tatami::DenseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_dense(</div>
 <div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> ora,</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; ora,</div>
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp;</div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    )<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>        <span class="keyword">const</span> Index_ non_target_dim = secondary_dim(row);</div>
@@ -520,7 +520,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> oracle_&gt;</div>
 <div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>    std::unique_ptr&lt;tatami::DenseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_dense(</div>
 <div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>        <span class="keyword">const</span>  <span class="keywordtype">bool</span> row,</div>
-<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> ora,</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; ora,</div>
 <div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>        <span class="keyword">const</span> Index_ block_start,</div>
 <div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>        <span class="keyword">const</span> Index_ block_length,</div>
 <div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp;</div>
@@ -537,7 +537,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>    <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> oracle_&gt;</div>
 <div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>    std::unique_ptr&lt;tatami::DenseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_dense(</div>
 <div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> ora,</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; ora,</div>
 <div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a1a9c70ebcfa94bba3fea89202868f22f">tatami::VectorPtr&lt;Index_&gt;</a> indices_ptr,</div>
 <div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp;</div>
 <div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>    )<span class="keyword"> const </span>{</div>
@@ -618,7 +618,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>    std::unique_ptr&lt;tatami::SparseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_sparse_internal(</div>
 <div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
 <div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>        <span class="keyword">const</span> Index_ non_target_length, </div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> oracle, </div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; oracle, </div>
 <div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp; opt, </div>
 <div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        Args_&amp;&amp; ... args</div>
 <div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    )<span class="keyword"> const </span>{</div>
@@ -691,7 +691,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>    <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> oracle_&gt;</div>
 <div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>    std::unique_ptr&lt;tatami::SparseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_sparse(</div>
 <div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> ora,</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; ora,</div>
 <div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp; opt</div>
 <div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>    )<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>        <span class="keyword">const</span> Index_ non_target_dim = secondary_dim(row);</div>
@@ -707,7 +707,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>    <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> oracle_&gt;</div>
 <div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>    std::unique_ptr&lt;tatami::SparseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_sparse(</div>
 <div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> ora,</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; ora,</div>
 <div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>        <span class="keyword">const</span> Index_ block_start,</div>
 <div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>        <span class="keyword">const</span> Index_ block_length,</div>
 <div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp; opt</div>
@@ -725,7 +725,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>    <span class="keyword">template</span>&lt;<span class="keywordtype">bool</span> oracle_&gt;</div>
 <div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>    std::unique_ptr&lt;tatami::SparseExtractor&lt;oracle_, Value_, Index_&gt; &gt; populate_sparse(</div>
 <div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> row,</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle&lt;oracle_, Index_&gt;</a> ora,</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>        tatami::MaybeOracle&lt;oracle_, Index_&gt; ora,</div>
 <div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>        <a class="code hl_typedefRef" href="https://tatami-inc.github.io/tatami/namespacetatami.html#a1a9c70ebcfa94bba3fea89202868f22f">tatami::VectorPtr&lt;Index_&gt;</a> indices_ptr,</div>
 <div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>        <span class="keyword">const</span> <a class="code hl_structRef" href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a>&amp; opt</div>
 <div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>    )<span class="keyword"> const </span>{</div>
@@ -860,7 +860,6 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="anamespacetatami__r_html_a7cbde3ef2a02ed9a8d84ecd89697eb58"><div class="ttname"><a href="namespacetatami__r.html#a7cbde3ef2a02ed9a8d84ecd89697eb58">tatami_r::executor</a></div><div class="ttdeci">manticore::Executor &amp; executor()</div><div class="ttdef"><b>Definition</b> parallelize.hpp:47</div></div>
 <div class="ttc" id="anamespacetatami_html_a1a9c70ebcfa94bba3fea89202868f22f"><div class="ttname"><a href="https://tatami-inc.github.io/tatami/namespacetatami.html#a1a9c70ebcfa94bba3fea89202868f22f">tatami::VectorPtr</a></div><div class="ttdeci">std::shared_ptr&lt; const std::vector&lt; Index_ &gt; &gt; VectorPtr</div></div>
 <div class="ttc" id="anamespacetatami_html_a61b43d2b751c7fcca6815f3be929d4d3"><div class="ttname"><a href="https://tatami-inc.github.io/tatami/namespacetatami.html#a61b43d2b751c7fcca6815f3be929d4d3">tatami::resize_container_to_Index_size</a></div><div class="ttdeci">void resize_container_to_Index_size(Container_ &amp;container, const Index_ x, Args_ &amp;&amp;... args)</div></div>
-<div class="ttc" id="anamespacetatami_html_a812af1bfb04773bf28da8549c3e6e5ee"><div class="ttname"><a href="https://tatami-inc.github.io/tatami/namespacetatami.html#a812af1bfb04773bf28da8549c3e6e5ee">tatami::MaybeOracle</a></div><div class="ttdeci">typename std::conditional&lt; oracle_, std::shared_ptr&lt; const Oracle&lt; Index_ &gt; &gt;, bool &gt;::type MaybeOracle</div></div>
 <div class="ttc" id="aparallelize_8hpp_html"><div class="ttname"><a href="parallelize_8hpp.html">parallelize.hpp</a></div><div class="ttdoc">Safely parallelize for unknown matrices.</div></div>
 <div class="ttc" id="astructtatami_1_1Options_html"><div class="ttname"><a href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html">tatami::Options</a></div></div>
 <div class="ttc" id="astructtatami_1_1Options_html_a192a47606233c7f5c76bb1e7a62867a5"><div class="ttname"><a href="https://tatami-inc.github.io/tatami/structtatami_1_1Options.html#a192a47606233c7f5c76bb1e7a62867a5">tatami::Options::sparse_extract_index</a></div><div class="ttdeci">bool sparse_extract_index</div></div>
