@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['libraries_0',['Dynamically loaded libraries',['../md_parallel.html#autotoc_md10',1,'']]],
-  ['listen_1',['listen',['https://tatami-inc.github.io/manticore/classmanticore_1_1Executor.html#a3774871e1c966a8366c9455b018d5681',1,'manticore::Executor']]],
-  ['loaded_20libraries_2',['Dynamically loaded libraries',['../md_parallel.html#autotoc_md10',1,'']]]
+  ['length_0',['length',['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicDenseWrapper.html#a2636499424995567cc11cbc20ff0e75e',1,'tatami::MyopicDenseWrapper::length()'],['https://tatami-inc.github.io/tatami/classtatami_1_1MyopicSparseWrapper.html#a85913bac94c2c219d23fbddba5e9e1d0',1,'tatami::MyopicSparseWrapper::length()'],['https://tatami-inc.github.io/tatami/classtatami_1_1OracularDenseWrapper.html#a33a9d912dac2585cabe153bd3d31aaed',1,'tatami::OracularDenseWrapper::length()'],['https://tatami-inc.github.io/tatami/classtatami_1_1OracularSparseWrapper.html#a9b9450db2730ab9bd18183705b4a3c9c',1,'tatami::OracularSparseWrapper::length()']]],
+  ['libraries_1',['Dynamically loaded libraries',['../md_parallel.html#autotoc_md10',1,'']]],
+  ['listen_2',['listen',['https://tatami-inc.github.io/manticore/classmanticore_1_1Executor.html#a3774871e1c966a8366c9455b018d5681',1,'manticore::Executor']]],
+  ['loaded_20libraries_3',['Dynamically loaded libraries',['../md_parallel.html#autotoc_md10',1,'']]]
 ];
